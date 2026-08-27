@@ -3,15 +3,16 @@ import pathfinding from "pathfinding";
 import { Server } from "socket.io";
 
 const origin = process.env.CLIENT_URL || "http://localhost:5173";
+const port = process.env.PORT || 3000;
 const io = new Server({
   cors: {
     origin,
   },
 });
 
-io.listen(3000);
+io.listen(port);
 
-console.log("Server started on port 3000, allowed cors origin: " + origin);
+console.log("Server started on port " + port + ", allowed cors origin: " + origin);
 
 // PATHFINDING UTILS
 
