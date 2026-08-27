@@ -21,22 +21,7 @@ const finder = new pathfinding.AStarFinder({
 });
 
 const findPath = (room, start, end) => {
-  if (
-    !room?.grid ||
-    !Array.isArray(start) ||
-    !Array.isArray(end) ||
-    start.length < 2 ||
-    end.length < 2 ||
-    !room.grid.isInside(start[0], start[1]) ||
-    !room.grid.isInside(end[0], end[1]) ||
-    !room.grid.isWalkableAt(end[0], end[1])
-  ) {
-    return null;
-  }
   const gridClone = room.grid.clone();
-  // A furniture update can leave the character on a newly occupied cell.
-  // Allow pathfinding to leave that cell, but never enter blocked furniture.
-  gridClone.setWalkableAt(start[0], start[1], true);
   const path = finder.findPath(start[0], start[1], end[0], end[1], gridClone);
   return path;
 };
@@ -68,11 +53,6 @@ const updateGrid = (room) => {
     }
   });
 
-  room.characters.forEach((character) => {
-    if (character.position?.length >= 2) {
-      room.grid.setWalkableAt(character.position[0], character.position[1], true);
-    }
-  });
 };
 
 // ROOMS MANAGEMENT
@@ -207,17 +187,11 @@ io.on("connection", (socket) => {
     });
 
     socket.on("characterAvatarUpdate", (avatarUrl) => {
-      if (!room || !character) {
-        return;
-      }
       character.avatarUrl = avatarUrl;
       io.to(room.id).emit("characters", room.characters);
     });
 
     socket.on("move", (from, to) => {
-      if (!room || !character) {
-        return;
-      }
       const path = findPath(room, from, to);
       if (!path) {
         return;
@@ -228,18 +202,12 @@ io.on("connection", (socket) => {
     });
 
     socket.on("dance", () => {
-      if (!room || !character) {
-        return;
-      }
       io.to(room.id).emit("playerDance", {
         id: socket.id,
       });
     });
 
     socket.on("chatMessage", (message) => {
-      if (!room || !character) {
-        return;
-      }
       io.to(room.id).emit("playerChatMessage", {
         id: socket.id,
         message,
@@ -247,9 +215,6 @@ io.on("connection", (socket) => {
     });
 
     socket.on("passwordCheck", (password) => {
-      if (!room || !character) {
-        return;
-      }
       if (password === room.password) {
         socket.emit("passwordCheckSuccess");
         character.canUpdateRoom = true;
@@ -259,7 +224,7 @@ io.on("connection", (socket) => {
     });
 
     socket.on("itemsUpdate", async (items) => {
-      if (!room || !character || !character.canUpdateRoom) {
+      if (!character.canUpdateRoom) {
         return;
       }
       if (!items || items.length === 0) {

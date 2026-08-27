@@ -1,7 +1,7 @@
 {
   "type": "module",
   "scripts": {
-    "dev": "nodemon index.js --ignore '*.json'",
+    "dev": "nodemon index.js --ignore rooms.json",
     "start": "cross-env NODE_ENV=production node index.js"
   },
   "dependencies": {
