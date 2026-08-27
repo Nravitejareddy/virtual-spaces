@@ -228,4 +228,3 @@ useGLTF.preload("/models/characterRIGGED.glb");
 useGLTF.preload("/animations/Walking.glb");
 useGLTF.preload("/animations/Standing Idle.glb");
 useGLTF.preload("/animations/Dancing.glb");
-useGLTF.preload("/animations/M_Standing_Expressions_001.glb");
