@@ -17,12 +17,10 @@ A browser-based 3D virtual environment where multiple users can join the same ro
 **https://virtual-spaces.vercel.app/**
 
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/REPLACE_WITH_YOUR_LINK_FROM_ISSUE_1" width="100%" autoplay loop muted controls playsinline></video>
+  <video src="https://github.com/Nravitejareddy/virtual-spaces/assets/643110494/462cc0c1-7a93-4496-890a-3ea21a03f06f" width="100%" autoplay loop muted controls playsinline></video>
 </p>
 
-> Your video file: `VirtualSpacesDemo_small.mp4` uploaded in Issue #1
-> Temporary preview link: https://private-user-images.githubusercontent.com/132119511/643110494-462cc0c1-7a93-4496-890a-3ea21a03f06f.mp4
-
+> Source: [Issue #1 - Video Demo](https://github.com/Nravitejareddy/virtual-spaces/issues/1#issue-5286141945) - `VirtualSpacesDemo_small.mp4`
 ---
 
 ### 🏗 System Architecture
